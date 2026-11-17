@@ -51,8 +51,19 @@ return {
 				},
 			},
 			indent = {
-				only_scope = true, -- only show indent guides of the scope
-				only_current = true, -- only show indent guides in the current window
+				enabled = true, -- temporairement désactivé
+				indent = {
+					only_scope = true, -- only show indent guides of the scope
+					only_current = false, -- only show indent guides in the current window
+					char = "┊",
+				},
+				scope = {
+          char = "│"
+					-- char = "┊",
+				},
+				animate = {
+					style = "up_down",
+				},
 			},
 		},
 		keys = {
@@ -694,7 +705,7 @@ return {
 					["@f"] = "⛏ ", -- mark annotation startswith @f ,signs this icon as `Fix`
 					["@n"] = " ", -- mark annotation startswith @n ,signs this icon as `Note`
 				},
-				on_attach = function(bufnr)
+				on_attach = function()
 					local bm = require("bookmarks")
 					local map = vim.keymap.set
 					map("n", "mm", bm.bookmark_toggle) -- add or remove bookmark at current line
