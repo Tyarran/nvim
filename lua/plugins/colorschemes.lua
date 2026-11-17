@@ -27,5 +27,7 @@ return {
   "jacoborus/tender.vim",
   "fenetikm/falcon",
   "dgox16/oldworld.nvim",
+  "RRethy/base16-nvim",
+  "shatur/neovim-ayu",
 }
 
